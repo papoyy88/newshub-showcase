@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsHub. — Panduan Teknis &amp; Showcase Portal Berita Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#FAF8F5',
+            'on-bg-primary': '#1E2630',
+            'surface-card': '#FFFFFF',
+            'on-surface-card': '#1E2630',
+            'brand-ink': '#16222F',
+            'on-brand-ink': '#FFFFFF',
+            'text-primary': '#1E2630',
+            'text-secondary': '#666D75',
+            'accent-sand': '#9E8D76',
+            'on-accent-sand': '#292929',
+            'accent-sand-soft': '#EBE5DA',
+            'on-accent-sand-soft': '#3D3830',
+            'surface-muted': '#EFECE6',
+            'on-surface-muted': '#1E2630',
+            'status-error': '#B9382C',
+            'on-status-error': '#FFFFFF',
+            'status-success': '#2E6F40',
+            'on-status-success': '#FFFFFF'
+          },
+          borderRadius: {
+            'sm': '12px',
+            'DEFAULT': '14px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'sheet': '28px',
+            'pill': '20px',
+            'full': '9999px'
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px'
+          },
+          fontFamily: {
+            'brand': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif']
+          },
+          fontSize: {
+            'brand-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['22px', { lineHeight: '28.6px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26.4px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .font-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .editorial-hero-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+    }
+    .editorial-statement {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+    }
+    .editorial-section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+    }
+    /* Custom thin scrollbar for iPhone demo viewport & code blocks */
+    .phone-scroll::-webkit-scrollbar,
+    .code-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(158, 141, 118, 0.45);
+      border-radius: 9999px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: rgba(235, 229, 218, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-on-bg-primary font-body min-h-screen antialiased">
+
+  <!-- 1. Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-bg-primary/95 backdrop-blur-sm border-b border-accent-sand-soft">
+    <div class="max-w-6xl mx-auto px-lg md:px-2xl py-md flex items-center justify-between gap-md">
+      <a href="#" class="inline-flex items-center gap-sm shrink-0">
+        <span class="material-symbols-outlined text-[22px] text-brand-ink" aria-hidden="true">newspaper</span>
+        <span data-design-text-token="brand-lg" class="font-brand text-brand-lg text-brand-ink">NewsHub.</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-xl">
+        <a href="#demo" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Demo</a>
+        <a href="#arsitektur" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Arsitektur</a>
+        <a href="#fitur" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Fitur</a>
+        <a href="#database-api" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Database &amp; API</a>
+        <a href="#kode" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Kode</a>
+        <a href="#pengujian" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-brand-ink transition-colors duration-state-change ease-state-change">Pengujian</a>
+      </nav>
+
+      <a href="https://github.com/chycia6/praktikum14-pemrograman-mobile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs min-h-[40px] px-lg py-sm rounded-full bg-brand-ink text-on-brand-ink font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+        <span data-design-text-token="label-lg">GitHub Repo</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-lg md:px-2xl pt-2xl pb-16 flex flex-col gap-2xl">
+
+    <!-- 2. Hero Banner (Large Rounded Dark Card #16222F) -->
+    <section aria-label="Hero Banner" class="bg-brand-ink text-on-brand-ink rounded-xl p-xl md:p-12 shadow-md overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+              FLUTTER • PHP NATIVE PDO • MYSQL
+            </span>
+          </div>
+
+          <h1 class="editorial-hero-title text-on-brand-ink text-balance">
+            Portal Berita <em class="italic font-normal text-accent-sand-soft">Android</em> &amp; Backend API
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-accent-sand-soft max-w-prose text-pretty">
+            Dokumentasi teknis lengkap aplikasi portal berita Flutter dengan PHP Native PDO dan basis data MySQL <code class="font-code text-label-md text-on-brand-ink bg-white/10 px-sm py-xs rounded-sm">newshub_rbac</code>.
+          </p>
+
+          <!-- 2 Clean Action Buttons -->
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="#demo" data-design-text-token="label-lg" class="inline-flex items-center gap-xs min-h-[48px] px-xl py-sm rounded-full bg-surface-card text-brand-ink font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smartphone</span>
+              <span>Coba Demo Interaktif</span>
+            </a>
+            <a href="#arsitektur" data-design-text-token="label-lg" class="inline-flex items-center gap-xs min-h-[48px] px-xl py-sm rounded-full border border-accent-sand-soft text-on-brand-ink font-label text-label-lg hover:bg-surface-card/10 transition-colors duration-state-change ease-state-change">
+              <span>Baca Panduan</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="w-full max-w-md bg-surface-card rounded-lg p-sm shadow-md border border-accent-sand-soft">
+            <img src="assets/01-beranda.jpg" alt="Pratinjau halaman Beranda aplikasi NewsHub." class="w-full h-auto rounded-md object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slim Quick-Jump Strip -->
+    <nav aria-label="Navigasi bagian panduan" class="w-full max-w-full overflow-x-auto flex flex-wrap items-center justify-center gap-sm py-sm px-md md:px-lg bg-surface-card rounded-xl md:rounded-full border border-accent-sand-soft shadow-sm self-center">
+      <a href="#demo" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">Demo</a>
+      <a href="#arsitektur" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">1. Arsitektur &amp; RBAC</a>
+      <a href="#fitur" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">2. Tur Fitur</a>
+      <a href="#database-api" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">3. Database &amp; API</a>
+      <a href="#kode" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">4. Kode Inti</a>
+      <a href="#pengujian" data-design-text-token="label-md" class="px-md py-xs rounded-full text-text-secondary hover:bg-accent-sand-soft hover:text-on-accent-sand-soft font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap">5. Pengujian &amp; APK</a>
+    </nav>
+
+    <!-- 3. Editorial Intro Statement (3 Columns on Desktop) -->
+    <section aria-label="Pernyataan Editorial" class="py-xl md:py-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+        <!-- Left Flank Preview Card (Desktop) -->
+        <div class="hidden lg:block lg:col-span-3">
+          <div class="bg-surface-card rounded-lg p-sm shadow-sm border border-accent-sand-soft">
+            <img src="assets/03-detail-berita.jpg" alt="Tampilan Detail Berita NewsHub" class="w-full h-48 object-cover object-top rounded-sm">
+          </div>
+        </div>
+
+        <!-- Centered Editorial Statement -->
+        <div class="lg:col-span-6 text-center flex flex-col items-center gap-md px-sm">
+          <span class="material-symbols-outlined text-[24px] text-accent-sand" aria-hidden="true">auto_awesome</span>
+          <h2 class="editorial-statement text-text-primary text-balance">
+            Dirancang untuk <em class="italic font-normal">kenyamanan membaca</em> dan <em class="italic font-normal">arsitektur modular</em>.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-prose text-pretty">
+            Menggabungkan ketenangan palet Soft Sand yang ramah di mata dengan fondasi RESTful API PHP Native PDO serta aplikasi Flutter yang terstruktur rapi dari sisi pembaca hingga redaksi.
+          </p>
+          <a href="#demo" class="inline-flex items-center gap-xs min-h-[44px] px-xl py-sm rounded-full bg-brand-ink text-on-brand-ink font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change mt-xs">
+            <span data-design-text-token="label-lg">Coba Demo Aplikasi</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+
+        <!-- Right Flank Preview Card (Desktop) -->
+        <div class="hidden lg:block lg:col-span-3">
+          <div class="bg-surface-card rounded-lg p-sm shadow-sm border border-accent-sand-soft">
+            <img src="assets/04-share-sheet.jpg" alt="Bottom sheet Bagikan Berita Soft Sand" class="w-full h-48 object-cover object-bottom rounded-sm">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive iPhone App Demo Section -->
+    <section id="demo" aria-label="Demo Interaktif iPhone" class="scroll-mt-20 bg-surface-muted rounded-xl p-xl md:p-2xl border border-accent-sand-soft">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <!-- Left Info & Screen Switcher -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand text-on-accent-sand font-label text-label-md uppercase tracking-wider">
+              INTERACTIVE DEMO
+            </span>
+            <h2 class="editorial-section-title text-text-primary text-balance">
+              Jelajahi Antarmuka <em class="italic font-normal">NewsHub.</em> Secara Langsung
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Pilih tab layar di samping atau klik navigasi bawah di dalam bingkai iPhone untuk menelusuri alur utama pembaca—mulai dari Beranda, Detail Artikel, Bottom Sheet Bagikan, hingga halaman Masuk.
+            </p>
+          </div>
+
+          <!-- Screen Switcher Tabs -->
+          <div role="tablist" aria-label="Pilih layar demo" class="grid grid-cols-2 gap-sm">
+            <button type="button" role="tab" aria-selected="true" data-demo-tab="beranda" class="demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-brand-ink text-on-brand-ink font-label text-label-lg text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+              <span>Beranda</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-demo-tab="detail" class="demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-surface-card text-text-primary border border-accent-sand-soft font-label text-label-lg text-left hover:bg-accent-sand-soft transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+              <span>Detail Berita</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-demo-tab="bagikan" class="demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-surface-card text-text-primary border border-accent-sand-soft font-label text-label-lg text-left hover:bg-accent-sand-soft transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              <span>Bagikan</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-demo-tab="masuk" class="demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-surface-card text-text-primary border border-accent-sand-soft font-label text-label-lg text-left hover:bg-accent-sand-soft transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+              <span>Masuk / Akun</span>
+            </button>
+          </div>
+
+          <div class="bg-surface-card rounded-md p-lg border border-accent-sand-soft flex flex-col gap-xs">
+            <span data-design-text-token="label-md" id="demo-active-label" class="font-label text-label-md uppercase text-brand-ink">Layar Aktif: Beranda</span>
+            <p data-design-text-token="body-md" id="demo-active-desc" class="font-body text-body-md text-text-secondary text-pretty">
+              Menampilkan sapaan harian, chip filter kategori horizontal, slideshow headline multi-gambar, serta sorotan TOP STORY.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Realistic Smartphone Mockup Frame (Interactive HTML + Tailwind CSS) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-[356px] bg-brand-ink rounded-[38px] p-[11px] shadow-2xl border border-accent-sand/60 ring-1 ring-white/10">
+            <!-- Phone Screen Container -->
+            <div class="relative bg-bg-primary rounded-[28px] overflow-hidden flex flex-col h-[640px] select-none">
+              <!-- Status Bar + Dynamic Island -->
+              <div class="bg-bg-primary px-5 pt-2.5 pb-1.5 flex items-center justify-between shrink-0 z-20">
+                <span class="font-label text-[11px] font-semibold text-brand-ink tabular-nums tracking-tight">09:41</span>
+                <div class="w-[88px] h-[22px] bg-brand-ink rounded-full flex items-center justify-end px-2 gap-1.5 shadow-inner">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/15"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-sand/60 border border-white/20"></span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-ink">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">signal_cellular_alt</span>
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">wifi</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">battery_full</span>
+                </div>
+              </div>
+
+              <!-- Reading Progress Bar (Only active on Detail Berita) -->
+              <div id="demo-progress-wrap" class="relative h-[3px] w-full bg-surface-muted/80 shrink-0 z-20" hidden>
+                <div id="demo-progress-fill" class="h-full bg-accent-sand transition-all duration-100" style="width: 0%;"></div>
+                <span id="demo-progress-badge" class="absolute right-3 top-2 px-2 py-0.5 rounded-full bg-brand-ink/90 text-white font-label text-[10px] font-semibold tabular-nums shadow-sm" hidden>0%</span>
+              </div>
+
+              <!-- Scrollable App Viewport -->
+              <div id="phone-viewport" class="relative flex-1 overflow-y-auto phone-scroll bg-bg-primary">
+
+                <!-- SCREEN 1: BERANDA (reader.dart + slideshow.dart + ui.dart) -->
+                <div id="phone-screen-beranda" class="px-4 pt-3 pb-5 flex flex-col gap-4 select-text">
+                  <!-- _HomeHeader -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[20px] text-brand-ink" aria-hidden="true">newspaper</span>
+                      <span class="font-editorial text-[21px] font-bold tracking-[-0.025em] text-brand-ink leading-none">NewsHub.</span>
+                    </div>
+                    <button type="button" data-demo-nav="masuk" title="Masuk / Akun" class="w-9 h-9 rounded-full bg-surface-card text-brand-ink shadow-[0_3px_12px_rgba(22,34,47,0.06)] flex items-center justify-center hover:bg-accent-sand-soft/50 transition-colors">
+                      <span class="material-symbols-outlined text-[19px]" aria-hidden="true">person_outline</span>
+                    </button>
+                  </div>
+
+                  <!-- Date & Greeting -->
+                  <div class="flex flex-col gap-0.5">
+                    <span id="demo-today-date" class="font-label text-[11px] text-text-secondary">Selasa, 29 Desember 2026</span>
+                    <h3 class="font-editorial text-[22px] font-bold tracking-[-0.015em] text-text-primary leading-tight">Wawasan hari ini</h3>
+                  </div>
+
+                  <!-- CategoryChipBar -->
+                  <div id="demo-category-bar" class="flex items-center gap-2 overflow-x-auto pb-0.5 -mx-4 px-4" style="scrollbar-width: none;">
+                    <button type="button" data-demo-cat="Semua" class="demo-cat-chip shrink-0 h-[34px] px-3.5 rounded-full bg-brand-ink text-white font-label text-[12.5px] font-semibold transition-colors">Semua</button>
+                    <button type="button" data-demo-cat="Teknologi" class="demo-cat-chip shrink-0 h-[34px] px-3.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[12.5px] font-semibold hover:bg-accent-sand/30 transition-colors">Teknologi</button>
+                    <button type="button" data-demo-cat="Pendidikan" class="demo-cat-chip shrink-0 h-[34px] px-3.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[12.5px] font-semibold hover:bg-accent-sand/30 transition-colors">Pendidikan</button>
+                    <button type="button" data-demo-cat="Kesehatan" class="demo-cat-chip shrink-0 h-[34px] px-3.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[12.5px] font-semibold hover:bg-accent-sand/30 transition-colors">Kesehatan</button>
+                  </div>
+
+                  <!-- NewsSlideshow (slideshow.dart) -->
+                  <div class="flex flex-col gap-2">
+                    <button type="button" id="demo-slide-card" class="group relative w-full h-[148px] rounded-[22px] overflow-hidden bg-brand-ink shadow-[0_3px_12px_rgba(22,34,47,0.08)] text-left block">
+                      <img id="demo-slide-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&amp;q=80" alt="Banner slideshow berita" class="w-full h-full object-cover transition-opacity duration-300">
+                      <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/45 to-black/15"></div>
+                      <span id="demo-slide-cat" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-surface-card text-text-primary font-label text-[10.5px] font-bold tracking-[0.02em]">Teknologi</span>
+                      <p id="demo-slide-title" class="absolute left-4 right-4 bottom-3.5 font-editorial text-[16px] font-bold leading-snug text-white line-clamp-2">Transformasi AI dalam Ekosistem Pembelajaran Kampus</p>
+                    </button>
+                    <div id="demo-slide-dots" class="flex items-center justify-center gap-1.5">
+                      <button type="button" data-slide-idx="0" aria-label="Slide 1" class="demo-slide-dot h-[7px] w-[20px] rounded-full bg-brand-ink transition-all duration-200"></button>
+                      <button type="button" data-slide-idx="1" aria-label="Slide 2" class="demo-slide-dot h-[7px] w-[7px] rounded-full bg-accent-sand/45 transition-all duration-200"></button>
+                      <button type="button" data-slide-idx="2" aria-label="Slide 3" class="demo-slide-dot h-[7px] w-[7px] rounded-full bg-accent-sand/45 transition-all duration-200"></button>
+                    </div>
+                  </div>
+
+                  <!-- TopStoryCard (ui.dart) -->
+                  <div id="demo-top-story-wrap">
+                    <button type="button" data-open-article="3" class="relative w-full h-[205px] rounded-[24px] overflow-hidden bg-brand-ink shadow-[0_3px_12px_rgba(22,34,47,0.1)] text-left block">
+                      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&amp;q=80" alt="Aktif bergerak di tengah kesibukan kuliah" class="w-full h-full object-cover">
+                      <div class="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/45 to-transparent"></div>
+                      <div class="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-accent-sand text-white font-label text-[10px] font-bold uppercase tracking-[0.04em]">TOP STORY</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-surface-card text-text-primary font-label text-[10.5px] font-bold">Kesehatan</span>
+                      </div>
+                      <div class="absolute left-4 right-4 bottom-4 flex flex-col gap-1">
+                        <h4 class="font-editorial text-[17.5px] font-bold leading-snug text-white line-clamp-2">Aktif bergerak di tengah kesibukan kuliah</h4>
+                        <span class="font-label text-[11px] text-white/90">Redaksi NewsHub • 1 menit baca</span>
+                      </div>
+                    </button>
+                  </div>
+
+                  <!-- Berita Terbaru List (NewsCard in ui.dart) -->
+                  <div class="flex flex-col gap-3">
+                    <h4 id="demo-list-heading" class="font-editorial text-[17px] font-bold text-text-primary">Berita Terbaru</h4>
+                    <div id="demo-articles-list" class="flex flex-col gap-2.5">
+                      <!-- Rendered dynamically by JS from real NewsHub seed data -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 2: DETAIL BERITA (reader.dart ArticleDetailShell + member.dart) -->
+                <div id="phone-screen-detail" class="select-text" hidden>
+                  <!-- Hero Image -->
+                  <div class="relative h-[196px] w-full bg-brand-ink">
+                    <img id="detail-hero-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&amp;q=80" alt="Gambar hero artikel" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/15"></div>
+                    <button type="button" data-demo-nav="beranda" class="absolute top-3.5 left-3.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-card text-brand-ink font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.12)] hover:bg-accent-sand-soft/80 transition-colors">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+                      <span>Kembali</span>
+                    </button>
+                  </div>
+
+                  <!-- Rounded Sheet Body (-mt-6 rounded-t-[28px]) -->
+                  <div class="relative -mt-6 bg-bg-primary rounded-t-[28px] px-4 pt-5 pb-6 flex flex-col gap-4">
+                    <div>
+                      <span id="detail-category" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[11px] font-bold">Kesehatan</span>
+                      <h3 id="detail-title" class="font-editorial text-[21px] font-bold leading-[1.28] tracking-[-0.015em] text-text-primary mt-2.5">Aktif bergerak di tengah kesibukan kuliah</h3>
+                    </div>
+
+                    <!-- Author + FontSizeControl (A- / A+) -->
+                    <div class="flex items-center gap-2.5">
+                      <div id="detail-avatar" class="w-9 h-9 rounded-full bg-brand-ink text-white font-label text-[11.5px] font-bold flex items-center justify-center shrink-0">RN</div>
+                      <div class="flex-1 min-w-0">
+                        <div id="detail-author" class="font-label text-[12.5px] font-semibold text-text-primary truncate">Redaksi NewsHub</div>
+                        <div id="detail-meta" class="font-label text-[11px] text-text-secondary truncate">10 Des 2026 • 2 menit baca</div>
+                      </div>
+                      <div class="inline-flex items-center bg-surface-card rounded-full border border-surface-muted shadow-[0_2px_8px_rgba(22,34,47,0.05)] overflow-hidden shrink-0">
+                        <button type="button" id="demo-font-dec" title="Perkecil teks" class="px-2 py-1 font-label text-[11px] font-bold text-brand-ink hover:bg-accent-sand-soft/60 disabled:text-text-secondary/50 transition-colors">A-</button>
+                        <span class="w-px h-4 bg-surface-muted"></span>
+                        <span id="demo-font-val" class="px-1.5 font-label text-[10.5px] font-semibold text-text-primary tabular-nums">15</span>
+                        <span class="w-px h-4 bg-surface-muted"></span>
+                        <button type="button" id="demo-font-inc" title="Perbesar teks" class="px-2 py-1 font-label text-[11px] font-bold text-brand-ink hover:bg-accent-sand-soft/60 disabled:text-text-secondary/50 transition-colors">A+</button>
+                      </div>
+                    </div>
+
+                    <!-- Article Content -->
+                    <div id="detail-body" class="flex flex-col gap-3 font-body text-[15px] leading-[1.65] text-text-primary">
+                      <!-- Rendered dynamically by JS -->
+                    </div>
+
+                    <!-- Action Pill Buttons (DetailPillButton in reader.dart) -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <button type="button" id="demo-btn-like" class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-surface-card text-text-primary font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.06)] transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">thumb_up</span>
+                        <span>Like (12)</span>
+                      </button>
+                      <button type="button" id="demo-btn-save" class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-surface-card text-text-primary font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.06)] transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">bookmark_border</span>
+                        <span>Simpan</span>
+                      </button>
+                      <button type="button" id="demo-btn-copy" class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-surface-card text-text-primary font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.06)] transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">content_copy</span>
+                        <span>Salin</span>
+                      </button>
+                      <button type="button" id="demo-btn-share" class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.05)] hover:bg-accent-sand/30 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                        <span>Bagikan</span>
+                      </button>
+                    </div>
+
+                    <!-- Threaded Comments (CommentThreadList + CommentCard) -->
+                    <div class="pt-2 flex flex-col gap-2.5 border-t border-surface-muted">
+                      <h4 class="font-editorial text-[16.5px] font-bold text-text-primary pt-1">Diskusi (2)</h4>
+
+                      <!-- Root Comment -->
+                      <div class="bg-surface-card rounded-[18px] p-3.5 shadow-[0_3px_12px_rgba(22,34,47,0.05)] flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-label text-[12.5px] font-semibold text-text-primary">Nadia Putri</span>
+                          <span class="font-label text-[10.5px] text-text-secondary">11 Des 2026</span>
+                        </div>
+                        <p class="font-body text-[13px] leading-[1.5] text-text-primary">Tips jalan kaki 10 menit di sela kelas benar-benar membantu mengurangi rasa kantuk saat praktikum sore!</p>
+                        <div class="flex items-center gap-2 pt-1">
+                          <button type="button" data-comment-like="c1" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted text-text-primary font-label text-[10.5px] font-semibold transition-colors">
+                            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">thumb_up</span>
+                            <span>Like (4)</span>
+                          </button>
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted text-text-primary font-label text-[10.5px] font-semibold">
+                            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">reply</span>
+                            <span>Balas</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Nested Reply with 2px Soft Sand left line -->
+                      <div class="ml-3 pl-3 border-l-2 border-accent-sand-soft">
+                        <div class="bg-surface-card rounded-[18px] p-3.5 shadow-[0_3px_12px_rgba(22,34,47,0.05)] flex flex-col gap-1.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-label text-[12.5px] font-semibold text-text-primary">Raka Pratama</span>
+                            <span class="font-label text-[10.5px] text-text-secondary">11 Des 2026</span>
+                          </div>
+                          <p class="font-body text-[13px] leading-[1.5] text-text-primary"><span class="font-semibold text-brand-ink">@Nadia Putri</span> Setuju banget! Saya juga mulai rutin peregangan ringan setiap habis sesi coding.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 3: BOTTOM SHEET BAGIKAN BERITA SOFT SAND (reader.dart showArticleShareSheet) -->
+                <div id="phone-screen-bagikan" class="relative min-h-full flex flex-col justify-end select-text" hidden>
+                  <!-- Dimmed Background Article Preview -->
+                  <div class="absolute inset-0 overflow-hidden bg-brand-ink">
+                    <img id="share-bg-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&amp;q=80" alt="" class="w-full h-56 object-cover opacity-80">
+                    <div class="mt-4 bg-bg-primary/95 rounded-t-[24px] p-4 h-full">
+                      <span class="inline-flex px-2.5 py-0.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[10.5px] font-bold">Kesehatan</span>
+                      <p class="font-editorial text-[18px] font-bold text-text-primary mt-2 line-clamp-2">Aktif bergerak di tengah kesibukan kuliah</p>
+                    </div>
+                    <!-- Modal Scrim -->
+                    <div class="absolute inset-0 bg-brand-ink/45 backdrop-blur-[1px]"></div>
+                  </div>
+
+                  <!-- Actual Soft Sand Modal Bottom Sheet (rounded-t-[28px] bg-bg-primary) -->
+                  <div class="relative z-10 bg-bg-primary rounded-t-[28px] px-4 pt-3 pb-5 shadow-[0_-8px_28px_rgba(22,34,47,0.22)] flex flex-col gap-3">
+                    <!-- Drag Handle -->
+                    <div class="w-10 h-1 rounded-full bg-accent-sand/45 mx-auto"></div>
+
+                    <!-- Sheet Header -->
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                      <h3 class="font-editorial text-[18px] font-bold text-text-primary">Bagikan Berita</h3>
+                      <button type="button" data-demo-nav="detail" title="Tutup" class="w-8 h-8 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-muted transition-colors">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+
+                    <p id="share-article-title" class="font-body text-[13.5px] leading-[1.45] text-text-secondary line-clamp-2 -mt-1">Aktif bergerak di tengah kesibukan kuliah</p>
+
+                    <!-- Share Option Tiles (_ShareOptionTile) -->
+                    <div class="flex flex-col gap-2">
+                      <button type="button" data-share-action="whatsapp" class="w-full bg-surface-card rounded-[18px] p-3 shadow-[0_3px_12px_rgba(22,34,47,0.06)] flex items-center gap-3 text-left hover:bg-surface-muted/40 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-status-success/15 text-status-success flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="font-label text-[13px] font-semibold text-text-primary">WhatsApp</div>
+                          <div class="font-label text-[11px] text-text-secondary truncate">Bagikan judul, ringkasan &amp; tautan berita</div>
+                        </div>
+                        <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">chevron_right</span>
+                      </button>
+
+                      <button type="button" data-share-action="facebook" class="w-full bg-surface-card rounded-[18px] p-3 shadow-[0_3px_12px_rgba(22,34,47,0.06)] flex items-center gap-3 text-left hover:bg-surface-muted/40 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-brand-ink/10 text-brand-ink flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="font-label text-[13px] font-semibold text-text-primary">Facebook</div>
+                          <div class="font-label text-[11px] text-text-secondary truncate">Bagikan tautan artikel ke Facebook</div>
+                        </div>
+                        <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">chevron_right</span>
+                      </button>
+
+                      <button type="button" data-share-action="copy" class="w-full bg-surface-card rounded-[18px] p-3 shadow-[0_3px_12px_rgba(22,34,47,0.06)] flex items-center gap-3 text-left hover:bg-surface-muted/40 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-accent-sand-soft text-on-accent-sand-soft flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="font-label text-[13px] font-semibold text-text-primary">Salin Link</div>
+                          <div id="share-article-url" class="font-label text-[11px] text-text-secondary truncate">http://localhost/#/article/3</div>
+                        </div>
+                        <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">chevron_right</span>
+                      </button>
+                    </div>
+
+                    <!-- Demo Environment Info Box (surfaceMuted) -->
+                    <div class="bg-surface-muted rounded-[14px] p-3 flex items-start gap-2 mt-1">
+                      <span class="material-symbols-outlined text-[15px] text-text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                      <p class="font-label text-[10.5px] leading-[1.45] text-text-secondary">
+                        Catatan: Saat ini aplikasi berjalan di lingkungan lokal (demo). Pratinjau tautan eksternal seperti Facebook akan optimal setelah aplikasi di-deploy ke domain publik.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 4: MASUK / DAFTAR (auth.dart AuthPage) -->
+                <div id="phone-screen-masuk" class="px-4 pt-3 pb-6 flex flex-col gap-4 select-text" hidden>
+                  <!-- Header Back + NewsHubLogo -->
+                  <div class="flex items-center gap-2.5">
+                    <button type="button" data-demo-nav="beranda" title="Kembali" class="w-9 h-9 rounded-full bg-surface-card text-brand-ink shadow-[0_3px_12px_rgba(22,34,47,0.06)] flex items-center justify-center shrink-0 hover:bg-accent-sand-soft/50 transition-colors">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                    </button>
+                    <div class="inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[20px] text-brand-ink" aria-hidden="true">newspaper</span>
+                      <span class="font-editorial text-[20px] font-bold tracking-[-0.025em] text-brand-ink leading-none">NewsHub.</span>
+                    </div>
+                  </div>
+
+                  <!-- Dark Brand Ink Welcome Card -->
+                  <div class="bg-brand-ink text-white rounded-[22px] p-4 shadow-[0_3px_12px_rgba(22,34,47,0.08)] flex flex-col gap-1">
+                    <h3 id="auth-card-title" class="font-editorial text-[20px] font-bold leading-snug">Selamat datang di NewsHub.</h3>
+                    <p id="auth-card-desc" class="font-body text-[12.5px] leading-[1.45] text-white/90">Masuk untuk berinteraksi, berdiskusi, dan menyimpan berita favorit Anda.</p>
+                  </div>
+
+                  <!-- Auth Form -->
+                  <form id="demo-auth-form" class="flex flex-col gap-3" novalidate>
+                    <!-- Name (Daftar mode only) -->
+                    <div id="auth-name-group" class="flex flex-col gap-1" hidden>
+                      <label for="auth-input-name" class="font-label text-[12px] font-semibold text-text-primary">Nama lengkap</label>
+                      <input id="auth-input-name" type="text" placeholder="Masukkan nama lengkap" class="w-full bg-surface-card rounded-[16px] px-3.5 py-2.5 font-body text-[13px] text-text-primary placeholder:text-text-secondary/70 border border-transparent focus:border-brand-ink focus:ring-0 shadow-[0_3px_12px_rgba(22,34,47,0.05)] outline-none">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex flex-col gap-1">
+                      <label for="auth-input-email" class="font-label text-[12px] font-semibold text-text-primary">Email</label>
+                      <input id="auth-input-email" type="email" placeholder="nama@email.com" value="member@newshub.id" class="w-full bg-surface-card rounded-[16px] px-3.5 py-2.5 font-body text-[13px] text-text-primary placeholder:text-text-secondary/70 border border-transparent focus:border-brand-ink focus:ring-0 shadow-[0_3px_12px_rgba(22,34,47,0.05)] outline-none">
+                    </div>
+
+                    <!-- Password -->
+                    <div class="flex flex-col gap-1">
+                      <label for="auth-input-pass" class="font-label text-[12px] font-semibold text-text-primary">Password</label>
+                      <div class="relative">
+                        <input id="auth-input-pass" type="password" placeholder="Masukkan password" value="newshub123" class="w-full bg-surface-card rounded-[16px] pl-3.5 pr-10 py-2.5 font-body text-[13px] text-text-primary placeholder:text-text-secondary/70 border border-transparent focus:border-brand-ink focus:ring-0 shadow-[0_3px_12px_rgba(22,34,47,0.05)] outline-none">
+                        <button type="button" data-toggle-pass="auth-input-pass" aria-label="Tampilkan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-brand-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_outlined</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Konfirmasi repassword -->
+                    <div class="flex flex-col gap-1">
+                      <label for="auth-input-repass" class="font-label text-[12px] font-semibold text-text-primary">Konfirmasi repassword</label>
+                      <div class="relative">
+                        <input id="auth-input-repass" type="password" placeholder="Ulangi password" value="newshub123" class="w-full bg-surface-card rounded-[16px] pl-3.5 pr-10 py-2.5 font-body text-[13px] text-text-primary placeholder:text-text-secondary/70 border border-transparent focus:border-brand-ink focus:ring-0 shadow-[0_3px_12px_rgba(22,34,47,0.05)] outline-none">
+                        <button type="button" data-toggle-pass="auth-input-repass" aria-label="Tampilkan konfirmasi repassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-brand-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_outlined</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Inline Validation Feedback -->
+                    <p id="auth-error-msg" class="font-label text-[11.5px] font-semibold text-status-error" hidden></p>
+
+                    <!-- Submit Stadium Button -->
+                    <button id="auth-submit-btn" type="submit" class="mt-1 w-full min-h-[44px] rounded-full bg-brand-ink text-white font-label text-[13px] font-semibold hover:opacity-90 transition-opacity shadow-sm">
+                      Masuk
+                    </button>
+                  </form>
+
+                  <!-- Toggle Login / Register -->
+                  <div class="flex items-center justify-center gap-1 pt-0.5">
+                    <span id="auth-toggle-prefix" class="font-body text-[12.5px] text-text-secondary">Belum punya akun?</span>
+                    <button id="auth-toggle-mode" type="button" class="font-label text-[12.5px] font-semibold text-brand-ink underline underline-offset-2">Daftar</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- In-Phone Floating Snackbar Toast (notice() in ui.dart) -->
+              <div id="phone-toast" class="pointer-events-none absolute left-3 right-3 bottom-[74px] z-30 rounded-[12px] px-3.5 py-2.5 bg-brand-ink text-white font-label text-[12px] font-semibold shadow-lg transition-all duration-200 opacity-0 translate-y-2" hidden></div>
+
+              <!-- Bottom Navigation Bar (_EditorialBottomNav in main.dart) -->
+              <nav aria-label="Navigasi simulasi smartphone" class="bg-surface-card border-t border-surface-muted px-1 pt-1.5 pb-1 grid grid-cols-4 gap-0.5 shrink-0 shadow-[0_-2px_10px_rgba(22,34,47,0.04)] z-20">
+                <button type="button" data-demo-nav="beranda" class="phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-brand-ink">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+                  <span class="font-label text-[11px] font-bold">Beranda</span>
+                </button>
+                <button type="button" data-demo-nav="detail" class="phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-text-secondary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+                  <span class="font-label text-[11px]">Detail</span>
+                </button>
+                <button type="button" data-demo-nav="bagikan" class="phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-text-secondary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+                  <span class="font-label text-[11px]">Bagikan</span>
+                </button>
+                <button type="button" data-demo-nav="masuk" class="phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-text-secondary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+                  <span class="font-label text-[11px]">Masuk</span>
+                </button>
+              </nav>
+
+              <!-- iOS-style Home Indicator -->
+              <div class="bg-surface-card pb-1.5 pt-0.5 flex justify-center shrink-0">
+                <div class="w-28 h-1 rounded-full bg-brand-ink/20"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Section 1 — Gambaran Umum, Arsitektur, & Hak Akses (RBAC) -->
+    <section id="arsitektur" aria-label="Gambaran Umum, Arsitektur, dan RBAC" class="scroll-mt-20 flex flex-col gap-xl pt-lg">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+          BAGIAN 01 • ARSITEKTUR &amp; RBAC
+        </span>
+        <h2 class="editorial-section-title text-text-primary text-balance">
+          Gambaran Umum, Arsitektur &amp; <em class="italic font-normal">Hak Akses (RBAC)</em>
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          NewsHub memisahkan hak akses ke dalam tiga peran utama dan memadukan aplikasi mobile Flutter dengan backend PHP 8.x Native (PDO) yang terhubung ke basis data MySQL.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+        <!-- RBAC Roles Table -->
+        <div class="bg-surface-card rounded-lg border border-accent-sand-soft shadow-sm overflow-hidden flex flex-col">
+          <div class="px-xl py-lg border-b border-accent-sand-soft bg-surface-muted flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Matriks Peran Pengguna (RBAC)</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand text-on-accent-sand font-label text-label-md shrink-0">3 Peran</span>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-accent-sand-soft bg-bg-primary">
+                  <th class="px-lg py-md font-label text-label-md uppercase text-text-secondary">Peran</th>
+                  <th class="px-lg py-md font-label text-label-md uppercase text-text-secondary">Hak Akses Utama</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-accent-sand-soft font-body text-body-md">
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Guest (Tamu)</td>
+                  <td class="px-lg py-md text-text-secondary">Membaca berita, mencari artikel, memfilter kategori, mengatur ukuran huruf (A-/A+), menyalin isi berita, dan membuka Share Sheet.</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Member (Pembaca)</td>
+                  <td class="px-lg py-md text-text-secondary">Seluruh akses Guest ditambah reaksi Like/Dislike, menyimpan artikel ke Reading List, menyukai komentar, serta mengirim &amp; membalas komentar berjenjang.</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Admin (Redaksi)</td>
+                  <td class="px-lg py-md text-text-secondary">Memantau statistik portal, CRUD berita &amp; kategori, meninjau/menghapus akun member, serta memoderasi komentar pembaca.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tech Stack Table -->
+        <div class="bg-surface-card rounded-lg border border-accent-sand-soft shadow-sm overflow-hidden flex flex-col">
+          <div class="px-xl py-lg border-b border-accent-sand-soft bg-surface-muted flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Tumpukan Teknologi (Tech Stack)</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md shrink-0">Full-Stack</span>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-accent-sand-soft bg-bg-primary">
+                  <th class="px-lg py-md font-label text-label-md uppercase text-text-secondary">Lapisan</th>
+                  <th class="px-lg py-md font-label text-label-md uppercase text-text-secondary">Teknologi &amp; Paket</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-accent-sand-soft font-body text-body-md">
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Mobile &amp; Web UI</td>
+                  <td class="px-lg py-md text-text-secondary">Flutter SDK (Dart 3, Material 3) dengan sistem desain Soft Sand (<code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">ui.dart</code>).</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">API &amp; Autentikasi</td>
+                  <td class="px-lg py-md text-text-secondary">Paket <code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">http: ^1.7.0</code> + Bearer Token (<code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">Api.token</code>) tervalidasi di tabel <code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">sessions</code>.</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Tautan Eksternal</td>
+                  <td class="px-lg py-md text-text-secondary">Paket <code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">url_launcher: ^6.3.3</code> untuk Share Sheet WhatsApp &amp; Facebook + fallback clipboard.</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Backend API</td>
+                  <td class="px-lg py-md text-text-secondary">PHP 8.x Native (PDO) dengan front-controller <code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">php/index.php</code> dan respons JSON.</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-semibold text-brand-ink whitespace-nowrap align-top">Database</td>
+                  <td class="px-lg py-md text-text-secondary">MySQL / MariaDB (<code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">newshub_rbac</code>) dengan 8 tabel relasional.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Section 2 — Tur Fitur Aplikasi (Images 1–9) -->
+    <section id="fitur" aria-label="Tur Fitur Aplikasi" class="scroll-mt-20 flex flex-col gap-2xl pt-lg">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+          BAGIAN 02 • TUR FITUR APLIKASI
+        </span>
+        <h2 class="editorial-section-title text-text-primary text-balance">
+          Pengalaman Membaca &amp; <em class="italic font-normal">Panel Redaksi</em> yang Konsisten
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Setiap layar dirancang dengan hierarki visual yang tenang dan konsisten—dari halaman utama pembaca hingga dashboard pengelolaan konten redaksi.
+        </p>
+      </div>
+
+      <!-- Feature Cards 1–4 (Reader & Auth Flow) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+        <!-- Image 1: Beranda & Slideshow -->
+        <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Beranda &amp; Slideshow Headline</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md shrink-0">Pembaca</span>
+          </div>
+          <img src="assets/01-beranda.jpg" alt="Halaman Beranda NewsHub dengan filter kategori, slideshow headline, badge TOP STORY, dan navigasi bawah." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+          <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+            Gambar 1. Halaman Beranda NewsHub dengan filter kategori, slideshow headline, badge TOP STORY, dan navigasi bawah.
+          </figcaption>
+        </figure>
+
+        <!-- Image 2: Autentikasi -->
+        <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Autentikasi &amp; Konfirmasi Repassword</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md shrink-0">Autentikasi</span>
+          </div>
+          <img src="assets/02-masuk-repassword.png" alt="Halaman masuk NewsHub dengan validasi Konfirmasi repassword." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+          <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+            Gambar 2. Halaman masuk NewsHub dengan validasi Konfirmasi repassword.
+          </figcaption>
+        </figure>
+
+        <!-- Image 3: Detail Berita -->
+        <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Detail Berita &amp; Kontrol Baca</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md shrink-0">Artikel</span>
+          </div>
+          <img src="assets/03-detail-berita.jpg" alt="Halaman detail berita dengan pengaturan ukuran huruf (A-/A+), reaksi Like/Dislike, Simpan, Salin isi berita, dan tombol Bagikan." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+          <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+            Gambar 3. Halaman detail berita dengan pengaturan ukuran huruf (A-/A+), reaksi Like/Dislike, Simpan, Salin isi berita, dan tombol Bagikan.
+          </figcaption>
+        </figure>
+
+        <!-- Image 4: Bagikan Berita / Share Sheet Soft Sand -->
+        <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Bagikan Berita (Share Sheet Soft Sand)</h3>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md shrink-0">Distribusi</span>
+          </div>
+          <img src="assets/04-share-sheet.jpg" alt="Bottom sheet Bagikan Berita bernuansa Soft Sand (WhatsApp, Facebook, Salin Link) lengkap dengan catatan lingkungan lokal (demo)." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+          <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+            Gambar 4. Bottom sheet Bagikan Berita bernuansa Soft Sand (WhatsApp, Facebook, Salin Link) lengkap dengan catatan lingkungan lokal (demo).
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Image 5: Diskusi Berjenjang / Threaded Reply (Full-Width Highlight Card) -->
+      <figure class="bg-surface-card rounded-lg p-xl border border-accent-sand-soft shadow-sm flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Diskusi Berjenjang (Threaded Reply)</h3>
+          <span data-design-text-token="label-md" class="inline-flex items-center px-md py-xs rounded-full bg-accent-sand text-on-accent-sand font-label text-label-md">Interaksi Member</span>
+        </div>
+        <img src="assets/05-diskusi-threaded.png" alt="Fitur diskusi berjenjang (threaded reply) dengan garis vertikal thread dan penanda balasan." class="w-full h-auto rounded-md border border-accent-sand-soft">
+        <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+          Gambar 5. Fitur diskusi berjenjang (threaded reply) dengan garis vertikal thread dan penanda balasan.
+        </figcaption>
+      </figure>
+
+      <!-- Admin Panel 2-Column Grid (Images 6–9) -->
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Panel Admin Redaksi (4 Modul Pengelolaan)</h3>
+          <span data-design-text-token="label-md" class="inline-flex items-center px-md py-xs rounded-full bg-accent-sand text-on-accent-sand font-label text-label-md">Khusus Admin</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+          <!-- Image 6: Statistik & Kelola Berita -->
+          <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col justify-between gap-md">
+            <img src="assets/06-admin-kelola-berita.png" alt="Statistik portal dan daftar berita pada Panel Admin dengan aksi Tambah, Edit, dan Hapus." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+            <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+              Gambar 6. Statistik portal dan daftar berita pada Panel Admin dengan aksi Tambah, Edit, dan Hapus.
+            </figcaption>
+          </figure>
+
+          <!-- Image 7: Kelola Kategori -->
+          <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col justify-between gap-md">
+            <img src="assets/07-admin-kelola-kategori.png" alt="Antarmuka Kelola Kategori untuk menambah, mengubah, dan menghapus kategori berita." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+            <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+              Gambar 7. Antarmuka Kelola Kategori untuk menambah, mengubah, dan menghapus kategori berita.
+            </figcaption>
+          </figure>
+
+          <!-- Image 8: Kelola Member -->
+          <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col justify-between gap-md">
+            <img src="assets/08-admin-kelola-member.png" alt="Halaman Kelola Member untuk meninjau dan menghapus akun pembaca." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+            <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+              Gambar 8. Halaman Kelola Member untuk meninjau dan menghapus akun pembaca.
+            </figcaption>
+          </figure>
+
+          <!-- Image 9: Moderasi Komentar -->
+          <figure class="bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col justify-between gap-md">
+            <img src="assets/09-admin-moderasi-komentar.png" alt="Halaman Moderasi Komentar pada Panel Admin NewsHub." class="w-full h-auto rounded-md border border-accent-sand-soft object-cover">
+            <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+              Gambar 9. Halaman Moderasi Komentar pada Panel Admin NewsHub.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Sections 3 & 4 — Struktur Proyek, Database MySQL, & Backend API PHP -->
+    <section id="database-api" aria-label="Struktur Proyek, Database, dan Backend API" class="scroll-mt-20 flex flex-col gap-xl pt-lg">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+          BAGIAN 03 &amp; 04 • LINGKUNGAN, DATABASE &amp; API
+        </span>
+        <h2 class="editorial-section-title text-text-primary text-balance">
+          Struktur Proyek, Skema <em class="italic font-normal">MySQL</em> &amp; Endpoint PHP PDO
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Susunan direktori memisahkan proyek klien Flutter, backend RESTful API PHP Native PDO, dan skema SQL sehingga mudah dijalankan secara lokal maupun di-deploy ke server produksi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+        <!-- Code Block 1: Project Folder Tree -->
+        <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+          <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">Struktur Folder Proyek</span>
+            <button type="button" data-copy-target="code-tree" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre id="code-tree" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>praktikum14-pemrograman-mobile/
+├── assets/                   # Aset tangkapan layar showcase
+├── flutter/
+│   ├── lib/
+│   │   ├── main.dart         # Entry point &amp; navigasi 3 tab utama
+│   │   ├── api.dart          # HTTP client &amp; state token sesi
+│   │   ├── ui.dart           # Token warna Soft Sand &amp; komponen UI
+│   │   ├── slideshow.dart    # Carousel headline multi-gambar
+│   │   ├── reader.dart       # Beranda, detail berita, Share Sheet &amp; thread
+│   │   ├── member.dart       # Detail interaktif, bookmark &amp; balas komentar
+│   │   ├── auth.dart         # Login, daftar &amp; validasi repassword
+│   │   └── admin.dart        # Statistik, CRUD berita/kategori &amp; moderasi
+│   ├── test/widget_test.dart # 8 widget test terotomasi
+│   └── pubspec.yaml          # Dependensi http &amp; url_launcher
+├── mysql/
+│   └── newshub_rbac.sql      # Skema 8 tabel MySQL &amp; data awal
+├── php/
+│   ├── index.php             # Router REST API &amp; header CORS
+│   ├── config.php &amp; helpers.php
+│   ├── auth.php &amp; news.php
+│   ├── interaction.php       # Reaksi, bookmark &amp; komentar parent_id
+│   └── admin.php             # Statistik, kelola member &amp; moderasi
+└── index.html                # Halaman showcase &amp; dokumentasi teknis</code></pre>
+        </div>
+
+        <!-- Code Block 2: MySQL Database Schema (newshub_rbac & parent_id) -->
+        <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+          <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">mysql/newshub_rbac.sql</span>
+            <button type="button" data-copy-target="code-sql" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre id="code-sql" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>-- Tabel comments mendukung diskusi berjenjang via parent_id
+CREATE TABLE `comments` (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int UNSIGNED NOT NULL,
+  `article_id` int UNSIGNED NOT NULL,
+  `parent_id` int UNSIGNED DEFAULT NULL,
+  `comment` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_comments_parent` (`parent_id`),
+  CONSTRAINT `comments_ibfk_1`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `comments_ibfk_2`
+    FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `comments_ibfk_3`
+    FOREIGN KEY (`parent_id`) REFERENCES `comments` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</code></pre>
+        </div>
+      </div>
+
+      <!-- Code Block 3: Backend PHP interaction.php -->
+      <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+        <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">php/interaction.php — Validasi &amp; Penyimpanan Threaded Reply</span>
+          <button type="button" data-copy-target="code-php" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span>Salin Kode</span>
+          </button>
+        </div>
+        <pre id="code-php" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>&lt;?php
+$rawParent = $b['parent_id'] ?? null;
+$parentId = null;
+if ($rawParent !== null &amp;&amp; $rawParent !== '' &amp;&amp; $rawParent !== 0 &amp;&amp; $rawParent !== '0') {
+    $parsedParent = filter_var($rawParent, FILTER_VALIDATE_INT, ['options' =&gt; ['min_range' =&gt; 1]]);
+    if ($parsedParent === false) {
+        reply(422, ['message' =&gt; 'parent_id komentar tidak valid']);
+    }
+    $parentId = $parsedParent;
+}
+
+if ($parentId !== null) {
+    $parent = query($db, 'SELECT id, parent_id FROM comments WHERE id=? AND article_id=?', [$parentId, $id])-&gt;fetch();
+    if (!$parent) reply(404, ['message' =&gt; 'Komentar yang dibalas tidak ditemukan']);
+    $parentPid = (int) ($parent['parent_id'] ?? 0);
+    $parentId = $parentPid &gt; 0 ? $parentPid : (int) $parent['id'];
+}
+
+query($db, 'INSERT INTO comments(user_id,article_id,parent_id,comment) VALUES(?,?,?,?)', [$u['id'], $id, $parentId, $text]);
+reply(201, ['message' =&gt; $parentId !== null ? 'Balasan dikirim' : 'Komentar dikirim', 'parent_id' =&gt; $parentId]);</code></pre>
+      </div>
+    </section>
+
+    <!-- 8. Section 5 — Kode Inti Flutter -->
+    <section id="kode" aria-label="Kode Inti Flutter" class="scroll-mt-20 flex flex-col gap-xl pt-lg">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+          BAGIAN 05 • KODE INTI FLUTTER
+        </span>
+        <h2 class="editorial-section-title text-text-primary text-balance">
+          Implementasi Widget <em class="italic font-normal">Autentikasi, Slideshow &amp; Share Sheet</em>
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Potongan widget utama pada lapisan UI Flutter yang menangani validasi konfirmasi repassword, carousel headline otomatis, serta menu bagikan bernuansa Soft Sand.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+        <!-- Flutter auth.dart -->
+        <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+          <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">flutter/lib/auth.dart — Validasi Repassword</span>
+            <button type="button" data-copy-target="code-auth" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre id="code-auth" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>const Text('Konfirmasi repassword', style: AppText.labelLg),
+const SizedBox(height: AppSpacing.xs),
+TextFormField(
+  controller: repass,
+  obscureText: hiddenRepass,
+  decoration: _softFieldDecoration(
+    hint: 'Ulangi password',
+    suffixIcon: IconButton(
+      tooltip: hiddenRepass
+          ? 'Tampilkan konfirmasi repassword'
+          : 'Sembunyikan konfirmasi repassword',
+      onPressed: () =&gt; setState(() =&gt; hiddenRepass = !hiddenRepass),
+      icon: Icon(hiddenRepass ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+    ),
+  ),
+  validator: (s) {
+    if ((s ?? '').isEmpty) return 'Ulangi password Anda';
+    if (s != pass.text) return 'Konfirmasi repassword tidak cocok';
+    return null;
+  },
+)</code></pre>
+        </div>
+
+        <!-- Flutter slideshow.dart -->
+        <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+          <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">flutter/lib/slideshow.dart — Headline Carousel</span>
+            <button type="button" data-copy-target="code-slideshow" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre id="code-slideshow" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>PageView.builder(
+  controller: _pageController,
+  itemCount: slides.length,
+  onPageChanged: (index) {
+    setState(() =&gt; _activeIndex = index);
+    _startAutoSlide();
+  },
+  itemBuilder: (context, index) {
+    final slide = slides[index];
+    return InkWell(
+      onTap: widget.onSlideTap == null ? null : () =&gt; widget.onSlideTap!(slide),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          NewsImage(slide.imageUrl, height: bannerHeight, radius: 0),
+          Positioned(top: AppSpacing.lg, left: AppSpacing.lg, child: CategoryBadge(slide.category, invertedOnImage: true)),
+          Positioned(left: AppSpacing.xl, right: AppSpacing.xl, bottom: AppSpacing.xl, child: Text(slide.title, maxLines: 2)),
+        ],
+      ),
+    );
+  },
+)</code></pre>
+        </div>
+      </div>
+
+      <!-- Flutter reader.dart & member.dart -->
+      <div class="bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm">
+        <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">flutter/lib/reader.dart &amp; member.dart — showArticleShareSheet &amp; url_launcher</span>
+          <button type="button" data-copy-target="code-share" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span>Salin Kode</span>
+          </button>
+        </div>
+        <pre id="code-share" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink"><code>Future&lt;void&gt; showArticleShareSheet(BuildContext context, Json article, {Future&lt;bool&gt; Function(Uri uri)? launcher}) {
+  final articleUrl = buildArticleShareUrl(number(article['id']));
+  final title = str(article['title']).trim();
+  final excerpt = buildArticleExcerpt(str(article['content']));
+  final whatsappText = excerpt.isEmpty
+      ? '$title\n\nBaca selengkapnya: $articleUrl'
+      : '$title\n\n$excerpt\n\nBaca selengkapnya: $articleUrl';
+  final whatsappUri = Uri.https('wa.me', '/', {'text': whatsappText});
+  final facebookUri = Uri.https('www.facebook.com', '/sharer/sharer.php', {'u': articleUrl});
+
+  return showModalBottomSheet&lt;void&gt;(
+    context: context,
+    backgroundColor: AppColors.bgPrimary,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.sheet))),
+    builder: (sheetContext) =&gt; /* WhatsApp, Facebook (via launchUrl + fallback Clipboard.setData), &amp; Salin Link */ ...,
+  );
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 9. Section 6 — Pengujian & Build APK -->
+    <section id="pengujian" aria-label="Pengujian dan Build APK" class="scroll-mt-20 flex flex-col gap-xl pt-lg">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-md uppercase tracking-wider">
+          BAGIAN 06 • PENGUJIAN &amp; BUILD APK
+        </span>
+        <h2 class="editorial-section-title text-text-primary text-balance">
+          Verifikasi Statis, Widget Test &amp; <em class="italic font-normal">Rilis APK</em>
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Seluruh alur navigasi, validasi repassword, kunci badge TOP STORY, thread komentar berjenjang, serta Share Sheet diuji pada 8 skenario widget test di <code class="font-code text-label-md bg-accent-sand-soft text-on-accent-sand-soft px-xs rounded-sm">flutter/test/widget_test.dart</code>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <!-- Image 10 -->
+        <figure class="lg:col-span-6 bg-surface-card rounded-lg p-lg border border-accent-sand-soft shadow-sm flex flex-col justify-between gap-md">
+          <div class="bg-brand-ink rounded-md p-md flex items-center justify-center">
+            <img src="assets/10-flutter-analyze-test.png" alt="Hasil verifikasi statis (No issues found!) dan 8 widget test lulus seluruhnya." class="w-full h-auto rounded-sm">
+          </div>
+          <figcaption data-design-text-token="label-sm" class="font-body text-label-sm italic text-text-secondary">
+            Gambar 10. Hasil verifikasi statis (<code>No issues found!</code>) dan 8 widget test lulus seluruhnya.
+          </figcaption>
+        </figure>
+
+        <!-- CLI Commands Card -->
+        <div class="lg:col-span-6 bg-brand-ink text-on-brand-ink rounded-lg overflow-hidden shadow-sm flex flex-col">
+          <div class="px-lg py-md border-b border-accent-sand/30 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-code text-label-md text-accent-sand-soft">Terminal — Flutter Analyze, Test &amp; Build APK</span>
+            <button type="button" data-copy-target="code-cli" class="copy-code-btn inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-label-sm hover:opacity-90 shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre id="code-cli" class="p-lg overflow-x-auto code-scroll font-code text-label-sm leading-relaxed text-on-brand-ink flex-1"><code># Masuk ke direktori klien Flutter
+cd flutter
+
+# 1. Verifikasi statis kode Dart
+flutter analyze --no-pub
+
+# 2. Jalankan seluruh 8 widget test
+flutter test --no-pub
+
+# 3. Bangun berkas APK rilis Android
+flutter build apk --release</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Footer / Penutup -->
+    <footer aria-label="Penutup" class="bg-brand-ink text-on-brand-ink rounded-xl p-xl md:p-12 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-xl mb-lg">
+      <div class="flex flex-col gap-sm max-w-xl">
+        <span data-design-text-token="brand-lg" class="font-brand text-brand-lg text-on-brand-ink">NewsHub.</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-accent-sand-soft text-pretty">
+          Seluruh kode sumber Flutter, skema basis data MySQL, dan endpoint PHP Native PDO tersedia secara terbuka untuk dipelajari dan dikembangkan lebih lanjut.
+        </p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-sand-soft pt-xs">© 2026 NewsHub. — Dokumentasi Teknis Aplikasi Portal Berita Android &amp; Web.</span>
+      </div>
+
+      <a href="https://github.com/chycia6/praktikum14-pemrograman-mobile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-surface-card text-brand-ink font-label text-label-lg hover:bg-accent-sand-soft transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+        <span data-design-text-token="label-lg">Buka Repositori GitHub</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var screens = {
+        beranda: {
+          el: document.getElementById('phone-screen-beranda'),
+          label: 'Layar Aktif: Beranda',
+          desc: 'Menampilkan header NewsHub., filter kategori interaktif, slideshow headline 3 slide, sorotan TOP STORY, dan kartu Berita Terbaru.'
+        },
+        detail: {
+          el: document.getElementById('phone-screen-detail'),
+          label: 'Layar Aktif: Detail Berita',
+          desc: 'Menampilkan progress bar baca saat di-scroll, kontrol ukuran huruf (A-/A+), Like, Simpan, Salin, Bagikan, dan diskusi berjenjang.'
+        },
+        bagikan: {
+          el: document.getElementById('phone-screen-bagikan'),
+          label: 'Layar Aktif: Bagikan Berita',
+          desc: 'Bottom sheet Soft Sand (WhatsApp, Facebook, Salin Link) lengkap dengan catatan lingkungan lokal (demo).'
+        },
+        masuk: {
+          el: document.getElementById('phone-screen-masuk'),
+          label: 'Layar Aktif: Masuk / Akun',
+          desc: 'Halaman autentikasi dengan toggle Masuk/Daftar, tampilkan/sembunyikan password, serta validasi Konfirmasi repassword.'
+        }
+      };
+
+      var demoSlides = [
+        {
+          title: 'Transformasi AI dalam Ekosistem Pembelajaran Kampus',
+          category: 'Teknologi',
+          image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&q=80',
+          articleId: 1
+        },
+        {
+          title: 'Menghidupkan Ruang Literasi dan Budaya Membaca',
+          category: 'Pendidikan',
+          image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=700&q=80',
+          articleId: 2
+        },
+        {
+          title: 'Menjaga Kebugaran Mahasiswa di Tengah Jadwal Padat',
+          category: 'Kesehatan',
+          image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=80',
+          articleId: 3
+        }
+      ];
+
+      var demoArticles = [
+        {
+          id: 3,
+          category: 'Kesehatan',
+          title: 'Aktif bergerak di tengah kesibukan kuliah',
+          author: 'Redaksi NewsHub',
+          initials: 'RN',
+          date: '10 Des 2026',
+          readTime: '2 menit baca',
+          image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80',
+          paragraphs: [
+            'Berjalan kaki dan mengambil jeda dari aktivitas duduk merupakan contoh kebiasaan yang dapat disesuaikan dengan kondisi masing-masing. Aktivitas ringan dapat menjadi bagian dari rutinitas mahasiswa tanpa mengganggu jadwal perkuliahan.',
+            'Luangkan lima hingga sepuluh menit setiap dua jam untuk meregangkan bahu, punggung, serta mata dari layar laptop. Kebiasaan kecil yang konsisten membantu menjaga konsentrasi dan energi sepanjang hari di kampus.'
+          ],
+          isTopStory: true
+        },
+        {
+          id: 1,
+          category: 'Teknologi',
+          title: 'AI dan masa depan pembelajaran',
+          author: 'Tim Teknologi',
+          initials: 'TT',
+          date: '10 Des 2026',
+          readTime: '2 menit baca',
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80',
+          paragraphs: [
+            'Teknologi kecerdasan buatan membuka peluang pembelajaran yang lebih adaptif. Mahasiswa dapat mengeksplorasi konsep, berlatih, dan mengevaluasi hasil secara mandiri dengan ritme yang sesuai.',
+            'Meski demikian, literasi digital tetap diperlukan agar setiap informasi yang dihasilkan dapat diperiksa secara kritis dan dimanfaatkan secara bertanggung jawab dalam kegiatan akademik.'
+          ],
+          isTopStory: false
+        },
+        {
+          id: 2,
+          category: 'Pendidikan',
+          title: 'Ruang belajar dan budaya membaca',
+          author: 'Redaksi Edukasi',
+          initials: 'RE',
+          date: '10 Des 2026',
+          readTime: '2 menit baca',
+          image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&q=80',
+          paragraphs: [
+            'Kebiasaan membaca dapat dikembangkan melalui kegiatan sederhana. Komunitas literasi memberi ruang bagi mahasiswa untuk bertukar gagasan, mendiskusikan bacaan, dan memperluas pengetahuan.',
+            'Dengan menata sudut baca yang tenang serta menjadwalkan waktu khusus tanpa gangguan notifikasi, minat membaca buku fisik maupun artikel ilmiah dapat tumbuh secara alami.'
+          ],
+          isTopStory: false
+        }
+      ];
+
+      var tabButtons = document.querySelectorAll('.demo-tab-btn');
+      var phoneNavButtons = document.querySelectorAll('.phone-nav-btn');
+      var activeLabel = document.getElementById('demo-active-label');
+      var activeDesc = document.getElementById('demo-active-desc');
+      var phoneViewport = document.getElementById('phone-viewport');
+      var progressWrap = document.getElementById('demo-progress-wrap');
+      var progressFill = document.getElementById('demo-progress-fill');
+      var progressBadge = document.getElementById('demo-progress-badge');
+      var toastEl = document.getElementById('phone-toast');
+      var toastTimer = null;
+      var currentScreen = 'beranda';
+      var currentArticleId = 3;
+      var currentCategory = 'Semua';
+      var currentSlideIdx = 0;
+      var detailFontSize = 15;
+      var isLiked = false;
+      var likeCount = 12;
+      var isSaved = false;
+      var commentLiked = false;
+      var commentLikeCount = 4;
+      var isRegisterMode = false;
+
+      function showPhoneToast(msg, type) {
+        if (!toastEl) return;
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.className = 'pointer-events-none absolute left-3 right-3 bottom-[74px] z-30 rounded-[12px] px-3.5 py-2.5 text-white font-label text-[12px] font-semibold shadow-lg transition-all duration-200 ' + (
+          type === 'success' ? 'bg-status-success' :
+          type === 'error' ? 'bg-status-error' : 'bg-brand-ink'
+        );
+        toastEl.hidden = false;
+        requestAnimationFrame(function () {
+          toastEl.classList.remove('opacity-0', 'translate-y-2');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+        });
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(function () { toastEl.hidden = true; }, 220);
+        }, 2200);
+      }
+
+      function renderArticlesList() {
+        var listEl = document.getElementById('demo-articles-list');
+        var topWrap = document.getElementById('demo-top-story-wrap');
+        var headingEl = document.getElementById('demo-list-heading');
+        if (!listEl) return;
+
+        var filtered = demoArticles.filter(function (a) {
+          return currentCategory === 'Semua' || a.category === currentCategory;
+        });
+
+        if (topWrap) topWrap.hidden = (currentCategory !== 'Semua');
+        if (headingEl) headingEl.textContent = currentCategory === 'Semua' ? 'Berita Terbaru' : 'Kategori: ' + currentCategory;
+
+        var toRender = currentCategory === 'Semua'
+          ? filtered.filter(function (a) { return !a.isTopStory; })
+          : filtered;
+
+        listEl.innerHTML = toRender.map(function (a) {
+          return '<button type="button" data-open-article="' + a.id + '" class="w-full bg-surface-card rounded-[20px] p-3.5 shadow-[0_3px_12px_rgba(22,34,47,0.05)] flex items-center gap-3 text-left hover:shadow-[0_4px_14px_rgba(22,34,47,0.1)] transition-shadow">' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-1.5">' +
+              '<span class="inline-flex self-start px-2.5 py-0.5 rounded-full bg-accent-sand-soft text-on-accent-sand-soft font-label text-[10.5px] font-bold">' + a.category + '</span>' +
+              '<h5 class="font-editorial text-[14.5px] font-semibold leading-snug text-text-primary line-clamp-2">' + a.title + '</h5>' +
+              '<span class="font-label text-[11px] text-text-secondary truncate">' + a.author + ' • ' + a.readTime + '</span>' +
+            '</div>' +
+            '<img src="' + a.image + '" alt="' + a.title + '" class="w-[74px] h-[74px] rounded-[14px] object-cover shrink-0 bg-surface-muted">' +
+          '</button>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-open-article]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openArticleInDemo(Number(btn.getAttribute('data-open-article')));
+          });
+        });
+      }
+
+      function loadArticleData(id) {
+        var article = demoArticles.find(function (a) { return a.id === id; }) || demoArticles[0];
+        currentArticleId = article.id;
+
+        var imgEl = document.getElementById('detail-hero-img');
+        var catEl = document.getElementById('detail-category');
+        var titleEl = document.getElementById('detail-title');
+        var avatarEl = document.getElementById('detail-avatar');
+        var authorEl = document.getElementById('detail-author');
+        var metaEl = document.getElementById('detail-meta');
+        var bodyEl = document.getElementById('detail-body');
+        var shareTitle = document.getElementById('share-article-title');
+        var shareUrl = document.getElementById('share-article-url');
+        var shareBg = document.getElementById('share-bg-img');
+
+        if (imgEl) imgEl.src = article.image;
+        if (catEl) catEl.textContent = article.category;
+        if (titleEl) titleEl.textContent = article.title;
+        if (avatarEl) avatarEl.textContent = article.initials;
+        if (authorEl) authorEl.textContent = article.author;
+        if (metaEl) metaEl.textContent = article.date + ' • ' + article.readTime;
+        if (bodyEl) {
+          bodyEl.innerHTML = article.paragraphs.map(function (p) {
+            return '<p>' + p + '</p>';
+          }).join('');
+          bodyEl.style.fontSize = detailFontSize + 'px';
+        }
+        if (shareTitle) shareTitle.textContent = article.title;
+        if (shareUrl) shareUrl.textContent = 'http://localhost/#/article/' + article.id;
+        if (shareBg) shareBg.src = article.image;
+      }
+
+      function openArticleInDemo(id) {
+        loadArticleData(id);
+        setActiveDemo('detail');
+      }
+
+      function setSlide(idx) {
+        currentSlideIdx = (idx + demoSlides.length) % demoSlides.length;
+        var s = demoSlides[currentSlideIdx];
+        var img = document.getElementById('demo-slide-img');
+        var cat = document.getElementById('demo-slide-cat');
+        var title = document.getElementById('demo-slide-title');
+        if (img) img.src = s.image;
+        if (cat) cat.textContent = s.category;
+        if (title) title.textContent = s.title;
+
+        document.querySelectorAll('.demo-slide-dot').forEach(function (dot, i) {
+          dot.className = 'demo-slide-dot h-[7px] rounded-full transition-all duration-200 ' + (
+            i === currentSlideIdx ? 'w-[20px] bg-brand-ink' : 'w-[7px] bg-accent-sand/45'
+          );
+        });
+      }
+
+      function updateReadingProgress() {
+        if (currentScreen !== 'detail' || !phoneViewport || !progressFill || !progressBadge) return;
+        var max = phoneViewport.scrollHeight - phoneViewport.clientHeight;
+        var pct = max <= 0 ? 0 : Math.min(100, Math.max(0, Math.round((phoneViewport.scrollTop / max) * 100)));
+        progressFill.style.width = pct + '%';
+        progressBadge.textContent = pct + '%';
+        progressBadge.hidden = pct < 3;
+      }
+
+      function setActiveDemo(key) {
+        if (!screens[key]) return;
+        currentScreen = key;
+        Object.keys(screens).forEach(function (k) {
+          if (screens[k].el) {
+            screens[k].el.hidden = (k !== key);
+          }
+        });
+
+        if (activeLabel) activeLabel.textContent = screens[key].label;
+        if (activeDesc) activeDesc.textContent = screens[key].desc;
+        if (phoneViewport) phoneViewport.scrollTop = 0;
+        if (progressWrap) progressWrap.hidden = (key !== 'detail');
+        if (progressFill) progressFill.style.width = '0%';
+        if (progressBadge) progressBadge.hidden = true;
+
+        tabButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-demo-tab') === key;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            btn.className = 'demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-brand-ink text-on-brand-ink font-label text-label-lg text-left transition-colors duration-state-change ease-state-change';
+          } else {
+            btn.className = 'demo-tab-btn flex items-center gap-sm min-h-[48px] px-lg py-md rounded-md bg-surface-card text-text-primary border border-accent-sand-soft font-label text-label-lg text-left hover:bg-accent-sand-soft transition-colors duration-state-change ease-state-change';
+          }
+        });
+
+        phoneNavButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-demo-nav') === key;
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var text = btn.querySelector('span:last-child');
+          if (isSelected) {
+            btn.className = 'phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-brand-ink';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            if (text) text.className = 'font-label text-[11px] font-bold';
+          } else {
+            btn.className = 'phone-nav-btn flex flex-col items-center justify-center py-1 rounded-sm text-text-secondary';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            if (text) text.className = 'font-label text-[11px]';
+          }
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveDemo(btn.getAttribute('data-demo-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-demo-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveDemo(btn.getAttribute('data-demo-nav'));
+        });
+      });
+
+      // Category chip filter
+      document.querySelectorAll('.demo-cat-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentCategory = chip.getAttribute('data-demo-cat');
+          document.querySelectorAll('.demo-cat-chip').forEach(function (c) {
+            var active = c.getAttribute('data-demo-cat') === currentCategory;
+            c.className = 'demo-cat-chip shrink-0 h-[34px] px-3.5 rounded-full font-label text-[12.5px] font-semibold transition-colors ' + (
+              active ? 'bg-brand-ink text-white' : 'bg-accent-sand-soft text-on-accent-sand-soft hover:bg-accent-sand/30'
+            );
+          });
+          renderArticlesList();
+        });
+      });
+
+      // Slideshow controls
+      document.querySelectorAll('.demo-slide-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          setSlide(Number(dot.getAttribute('data-slide-idx')));
+        });
+      });
+      var slideCard = document.getElementById('demo-slide-card');
+      if (slideCard) {
+        slideCard.addEventListener('click', function () {
+          openArticleInDemo(demoSlides[currentSlideIdx].articleId);
+        });
+      }
+      setInterval(function () {
+        if (currentScreen === 'beranda') setSlide(currentSlideIdx + 1);
+      }, 6000);
+
+      // Top Story click
+      document.querySelectorAll('#demo-top-story-wrap [data-open-article]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openArticleInDemo(Number(btn.getAttribute('data-open-article')));
+        });
+      });
+
+      // Scroll progress listener
+      if (phoneViewport) {
+        phoneViewport.addEventListener('scroll', updateReadingProgress);
+      }
+
+      // Font size A- / A+ controls
+      var fontDec = document.getElementById('demo-font-dec');
+      var fontInc = document.getElementById('demo-font-inc');
+      var fontVal = document.getElementById('demo-font-val');
+      var detailBody = document.getElementById('detail-body');
+      function updateFontUI() {
+        if (fontVal) fontVal.textContent = String(detailFontSize);
+        if (detailBody) detailBody.style.fontSize = detailFontSize + 'px';
+        if (fontDec) fontDec.disabled = detailFontSize <= 13;
+        if (fontInc) fontInc.disabled = detailFontSize >= 21;
+        updateReadingProgress();
+      }
+      if (fontDec) fontDec.addEventListener('click', function () {
+        detailFontSize = Math.max(13, detailFontSize - 2);
+        updateFontUI();
+      });
+      if (fontInc) fontInc.addEventListener('click', function () {
+        detailFontSize = Math.min(21, detailFontSize + 2);
+        updateFontUI();
+      });
+
+      // Detail action buttons
+      var likeBtn = document.getElementById('demo-btn-like');
+      if (likeBtn) likeBtn.addEventListener('click', function () {
+        isLiked = !isLiked;
+        likeCount += isLiked ? 1 : -1;
+        likeBtn.className = 'inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.06)] transition-colors ' + (
+          isLiked ? 'bg-brand-ink text-white' : 'bg-surface-card text-text-primary'
+        );
+        likeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] ' + (isLiked ? 'text-white' : 'text-text-secondary') + '" aria-hidden="true">thumb_up</span><span>Like (' + likeCount + ')</span>';
+      });
+
+      var saveBtn = document.getElementById('demo-btn-save');
+      if (saveBtn) saveBtn.addEventListener('click', function () {
+        isSaved = !isSaved;
+        saveBtn.className = 'inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full font-label text-[12px] font-semibold shadow-[0_3px_12px_rgba(22,34,47,0.06)] transition-colors ' + (
+          isSaved ? 'bg-brand-ink text-white' : 'bg-surface-card text-text-primary'
+        );
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] ' + (isSaved ? 'text-white' : 'text-text-secondary') + '" aria-hidden="true">' + (isSaved ? 'bookmark' : 'bookmark_border') + '</span><span>' + (isSaved ? 'Tersimpan' : 'Simpan') + '</span>';
+        showPhoneToast(isSaved ? 'Artikel disimpan ke Reading List.' : 'Artikel dihapus dari Reading List.', isSaved ? 'success' : 'info');
+      });
+
+      var copyBtn = document.getElementById('demo-btn-copy');
+      if (copyBtn) copyBtn.addEventListener('click', function () {
+        showPhoneToast('Berita berhasil disalin.', 'success');
+      });
+
+      var shareBtn = document.getElementById('demo-btn-share');
+      if (shareBtn) shareBtn.addEventListener('click', function () {
+        setActiveDemo('bagikan');
+      });
+
+      // Comment like button
+      var cLikeBtn = document.querySelector('[data-comment-like="c1"]');
+      if (cLikeBtn) cLikeBtn.addEventListener('click', function () {
+        commentLiked = !commentLiked;
+        commentLikeCount += commentLiked ? 1 : -1;
+        cLikeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-[10.5px] font-semibold transition-colors ' + (
+          commentLiked ? 'bg-brand-ink text-white' : 'bg-surface-muted text-text-primary'
+        );
+        cLikeBtn.querySelector('span:last-child').textContent = 'Like (' + commentLikeCount + ')';
+      });
+
+      // Share Sheet actions
+      document.querySelectorAll('[data-share-action]').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          var action = tile.getAttribute('data-share-action');
+          if (action === 'whatsapp') {
+            showPhoneToast('Membuka WhatsApp (simulasi demo).', 'success');
+          } else if (action === 'facebook') {
+            showPhoneToast('Membuka Facebook (simulasi demo).', 'info');
+          } else {
+            showPhoneToast('Tautan berita berhasil disalin', 'success');
+          }
+        });
+      });
+
+      // Auth screen password visibility & login/register toggle
+      document.querySelectorAll('[data-toggle-pass]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var input = document.getElementById(btn.getAttribute('data-toggle-pass'));
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!input) return;
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          if (icon) icon.textContent = show ? 'visibility_off' : 'visibility_outlined';
+        });
+      });
+
+      var authToggle = document.getElementById('auth-toggle-mode');
+      var authNameGroup = document.getElementById('auth-name-group');
+      var authCardTitle = document.getElementById('auth-card-title');
+      var authCardDesc = document.getElementById('auth-card-desc');
+      var authSubmitBtn = document.getElementById('auth-submit-btn');
+      var authTogglePrefix = document.getElementById('auth-toggle-prefix');
+      var authError = document.getElementById('auth-error-msg');
+      if (authToggle) {
+        authToggle.addEventListener('click', function () {
+          isRegisterMode = !isRegisterMode;
+          if (authNameGroup) authNameGroup.hidden = !isRegisterMode;
+          if (authCardTitle) authCardTitle.textContent = isRegisterMode ? 'Buat akun baru' : 'Selamat datang di NewsHub.';
+          if (authCardDesc) authCardDesc.textContent = isRegisterMode
+            ? 'Daftar sebagai pembaca untuk berkomentar dan menyimpan berita.'
+            : 'Masuk untuk berinteraksi, berdiskusi, dan menyimpan berita favorit Anda.';
+          if (authSubmitBtn) authSubmitBtn.textContent = isRegisterMode ? 'Daftar sekarang' : 'Masuk';
+          if (authTogglePrefix) authTogglePrefix.textContent = isRegisterMode ? 'Sudah punya akun?' : 'Belum punya akun?';
+          authToggle.textContent = isRegisterMode ? 'Masuk' : 'Daftar';
+          if (authError) authError.hidden = true;
+        });
+      }
+
+      var authForm = document.getElementById('demo-auth-form');
+      if (authForm) {
+        authForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nameVal = (document.getElementById('auth-input-name') || {}).value || '';
+          var emailVal = (document.getElementById('auth-input-email') || {}).value || '';
+          var passVal = (document.getElementById('auth-input-pass') || {}).value || '';
+          var repassVal = (document.getElementById('auth-input-repass') || {}).value || '';
+          var err = '';
+          if (isRegisterMode && nameVal.trim().length < 2) {
+            err = 'Masukkan nama lengkap (min. 2 karakter)';
+          } else if (emailVal.indexOf('@') === -1) {
+            err = 'Masukkan email valid';
+          } else if (passVal.length < 8) {
+            err = 'Password minimal 8 karakter';
+          } else if (!repassVal) {
+            err = 'Ulangi password Anda';
+          } else if (passVal !== repassVal) {
+            err = 'Konfirmasi repassword tidak cocok';
+          }
+          if (err) {
+            if (authError) {
+              authError.textContent = err;
+              authError.hidden = false;
+            }
+            return;
+          }
+          if (authError) authError.hidden = true;
+          showPhoneToast(isRegisterMode ? 'Akun berhasil dibuat. Silakan masuk.' : 'Berhasil masuk sebagai Member (demo).', 'success');
+        });
+      }
+
+      // Initialize dynamic demo data
+      renderArticlesList();
+      loadArticleData(3);
+      updateFontUI();
+
+      function copyFallback(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function markCopied(btn) {
+        var labelSpan = btn.querySelector('span:last-child');
+        if (!labelSpan) return;
+        labelSpan.textContent = 'Tersalin!';
+        setTimeout(function () {
+          labelSpan.textContent = 'Salin Kode';
+        }, 1600);
+      }
+
+      var copyButtons = document.querySelectorAll('.copy-code-btn');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+          var text = targetEl.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              markCopied(btn);
+            }).catch(function () {
+              if (copyFallback(text)) markCopied(btn);
+            });
+          } else if (copyFallback(text)) {
+            markCopied(btn);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
